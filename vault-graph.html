@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>company-brain viewer — graph</title>
+  <style>
+    :root {
+      --cb-primary: #1f2a44;
+      --cb-secondary: #4f6cb6;
+      --cb-accent: #f59e0b;
+      --cb-text: #374151;
+      --cb-background: #ffffff;
+      --cb-muted: #9ca3af;
+    }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--cb-background); color: var(--cb-text);
+      font-family: Georgia, serif;
+    }
+    header {
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--cb-muted);
+      font-family: Helvetica Neue, Arial, sans-serif;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.05rem; color: var(--cb-primary); }
+    header .meta { color: var(--cb-muted); font-size: 0.85rem; }
+    #app { display: flex; height: calc(100vh - 48px); }
+    #graph { flex: 1; background: var(--cb-background); }
+    aside {
+      width: 320px;
+      border-left: 1px solid var(--cb-muted);
+      padding: 1rem;
+      overflow: auto;
+      font-size: 0.9rem;
+    }
+    aside h2 { font-family: Helvetica Neue, Arial, sans-serif; color: var(--cb-secondary); margin-top: 0; font-size: 1rem; }
+    aside .legend-row { display: flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0; font-size: 0.85rem; }
+    aside .legend-swatch { width: 12px; height: 12px; border-radius: 50%; }
+    aside #detail { margin-top: 1.2rem; }
+    aside #detail .field { margin: 0.25rem 0; }
+    aside #detail .field strong { color: var(--cb-primary); }
+    .node { cursor: pointer; stroke: var(--cb-background); stroke-width: 1.5px; }
+    .node.dimmed { opacity: 0.18; }
+    .link { stroke-opacity: 0.45; }
+    .link.dimmed { stroke-opacity: 0.05; }
+    .label {
+      font-size: 9px; pointer-events: none;
+      fill: var(--cb-text);
+    }
+    .tooltip {
+      position: absolute; pointer-events: none;
+      background: var(--cb-text); color: var(--cb-background);
+      padding: 0.4rem 0.6rem; border-radius: 4px;
+      font-size: 0.8rem; max-width: 320px;
+      opacity: 0; transition: opacity 100ms;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>company-brain viewer</h1>
+    <div class="meta">
+      mode: <strong>graph</strong> ·
+      profile: <strong>default</strong> ·
+      nodes: 20 · links: 23
+    </div>
+  </header>
+  <div id="app">
+    <svg id="graph"></svg>
+    <aside>
+      <h2>Legend</h2>
+      <div id="legend"></div>
+      <h2 style="margin-top: 1.5rem;">Selected node</h2>
+      <div id="detail">
+        <p style="color: var(--cb-muted);">Click any node for details.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="tooltip" id="tooltip"></div>
+
+  <script id="graph-data" type="application/json">{"links":[{"source":"competitor-aha","target":"source-aha-deep-dive-2026-05-26","type":"derived_from","weight":0.95},{"source":"competitor-aha","target":"source-competitive-brief-2026-05-26","type":"derived_from","weight":0.9},{"source":"competitor-decision-graph","target":"source-competitive-brief-2026-05-26","type":"derived_from","weight":0.9},{"source":"competitor-gbrain","target":"source-competitive-brief-2026-05-26","type":"derived_from","weight":0.9},{"source":"competitor-innolitics-rdm","target":"source-competitive-brief-2026-05-26","type":"derived_from","weight":0.9},{"source":"competitor-tana","target":"source-competitive-brief-2026-05-26","type":"derived_from","weight":0.9},{"source":"persona-fractional-exec","target":"source-mrd-2026-05-26","type":"derived_from","weight":0.6},{"source":"persona-medtech-founder","target":"source-mrd-2026-05-26","type":"derived_from","weight":0.8},{"source":"persona-software-founder","target":"source-mrd-2026-05-26","type":"derived_from","weight":0.7},{"source":"pillar-above-design-controls","target":"source-vision-nemock-2026-05","type":"derived_from","weight":0.95},{"source":"pillar-above-design-controls","target":"source-prd-2026-05-21","type":"supports","weight":0.9},{"source":"pillar-anti-decisions-first-class","target":"source-vision-nemock-2026-05","type":"derived_from","weight":0.9},{"source":"pillar-local-first","target":"source-vision-nemock-2026-05","type":"derived_from","weight":0.95},{"source":"pillar-local-first","target":"source-prd-2026-05-21","type":"supports","weight":0.9},{"source":"pillar-strategic-models-consume-typed-nodes","target":"source-aha-deep-dive-2026-05-26","type":"derived_from","weight":0.9},{"source":"pillar-strategic-models-consume-typed-nodes","target":"source-vision-nemock-2026-05","type":"supports","weight":0.7},{"source":"pillar-vision-evidence-different","target":"source-vision-nemock-2026-05","type":"derived_from","weight":0.9},{"source":"pillar-vision-evidence-different","target":"source-prd-2026-05-21","type":"supports","weight":0.85},{"source":"pillar-wiki-not-management-tool","target":"source-vision-nemock-2026-05","type":"derived_from","weight":0.9},{"source":"product-company-brain","target":"source-prd-2026-05-21","type":"derived_from","weight":0.95},{"source":"product-company-brain","target":"source-vision-nemock-2026-05","type":"derived_from","weight":0.9},{"source":"source-aha-deep-dive-2026-05-26","target":"competitor-aha","type":"derived_from","weight":0.9},{"source":"source-mrd-2026-05-26","target":"source-vision-nemock-2026-05","type":"derived_from","weight":0.8}],"nodes":[{"confidence":0.9,"id":"competitor-aha","namespace":"competitive","source_kind":null,"summary":"12-year-old, bootstrapped, ~$100M ARR all-in-one product development suite spanning 8 modules. Closest SaaS analog to company-brain on document-generation breadth.","title":"Aha! (aha.io)","type":"competitor","verified_at":"2026-05-26"},{"confidence":0.85,"id":"competitor-decision-graph","namespace":"competitive","source_kind":null,"summary":"AGPL-3.0 typed knowledge graph for ADRs, decisions, incidents, runbooks, hiring. Highest architectural similarity score (11/16) in the competitive scan.","title":"Decision Graph (decisiongraph.dev)","type":"competitor","verified_at":"2026-05-26"},{"confidence":0.9,"id":"competitor-gbrain","namespace":"competitive","source_kind":null,"summary":"Garry Tan's (YC President) opinionated agent brain with typed knowledge graph. MIT, 19.1k stars. Personal-PKM-shaped, not company-strategy-shaped. Closest direct competitor by distribution muscle.","title":"GBrain (garrytan/gbrain)","type":"competitor","verified_at":"2026-05-26"},{"confidence":0.85,"id":"competitor-innolitics-rdm","namespace":"competitive","source_kind":null,"summary":"MIT-licensed markdown + Jinja templates for medical device regulatory documentation. The only open-source medtech competitor in the scan \u2014 but templates, not a graph. Complementary, not directly competitive.","title":"Innolitics RDM (github.com/innolitics/rdm)","type":"competitor","verified_at":"2026-05-26"},{"confidence":0.85,"id":"competitor-tana","namespace":"competitive","source_kind":null,"summary":"Closed-cloud, $25M-funded, AI-native, typed-node, team-scope outliner. Closest commercial competitor \u2014 but different deployment model and no medtech.","title":"Tana (tana.inc)","type":"competitor","verified_at":"2026-05-26"},{"confidence":0.6,"id":"persona-fractional-exec","namespace":"market","source_kind":null,"summary":"Tertiary persona. Fractional CTO, CMO, CPO, or product consultant maintaining a clean knowledge vault per client engagement.","title":"Fractional Executive / Consultant","type":"persona","verified_at":"2026-05-26"},{"confidence":0.7,"id":"persona-medtech-founder","namespace":"market","source_kind":null,"summary":"Primary persona. Founder, CEO, CTO, or VP of Product at a 5\u201350-person medical device company, pre-510(k) through first one or two cleared products.","title":"Medical Device Founder / Product Leader","type":"persona","verified_at":"2026-05-26"},{"confidence":0.65,"id":"persona-software-founder","namespace":"market","source_kind":null,"summary":"Secondary persona. Founder, CEO, or Head of Product at a 5\u201330-person pre-Series A or Series A software company, transitioning from ad hoc to formalized documentation.","title":"Early-Stage Software / SaaS Founder","type":"persona","verified_at":"2026-05-26"},{"confidence":0.98,"id":"pillar-above-design-controls","namespace":"scope-strategy","source_kind":null,"summary":"company-brain is the planning layer where strategic thinking happens before anything becomes a controlled record. It produces no controlled documents.","title":"Above Design Controls, Never Inside Them","type":"pillar","verified_at":"2026-05-26"},{"confidence":0.95,"id":"pillar-anti-decisions-first-class","namespace":"scope-strategy","source_kind":null,"summary":"What the company has ruled out is captured, retrievable, and surfaced in generated documents. Non-goal pillars and anti-decisions are not afterthoughts.","title":"Anti-Decisions and Non-Goals Are First-Class","type":"pillar","verified_at":"2026-05-26"},{"confidence":0.97,"id":"pillar-local-first","namespace":"scope-strategy","source_kind":null,"summary":"company-brain runs entirely on the user's machine. The vault is markdown in the user's own git repository. No cloud product, no proprietary sync, no vendor lock.","title":"Local-First. Your Vault, Your Machine, Your Git.","type":"pillar","verified_at":"2026-05-26"},{"confidence":0.9,"id":"pillar-strategic-models-consume-typed-nodes","namespace":"architecture","source_kind":null,"summary":"Strategic-model artifacts (SWOT, Lean Canvas, Magic Quadrant, Porter's 5, BMC) are typed records generated from other typed records. They regenerate when underlying intelligence changes.","title":"Strategic-Model Nodes Consume Other Typed Nodes","type":"pillar","verified_at":"2026-05-26"},{"confidence":0.95,"id":"pillar-vision-evidence-different","namespace":"provenance","source_kind":null,"summary":"Every load-bearing claim cites a source node with a typed source_kind. Generated documents distinguish vision-driven from evidence-driven claims explicitly.","title":"Vision and Evidence Are Different. We Label Them Differently.","type":"pillar","verified_at":"2026-05-26"},{"confidence":0.95,"id":"pillar-wiki-not-management-tool","namespace":"scope-strategy","source_kind":null,"summary":"company-brain is a knowledge tool that produces documents informing management. It does not perform management itself.","title":"Wiki, Not Management Tool","type":"pillar","verified_at":"2026-05-26"},{"confidence":0.95,"id":"product-company-brain","namespace":"scope-strategy","source_kind":null,"summary":"Open-source AI-native knowledge graph for companies. Typed markdown nodes in a git repo, generates 21 planning documents, medical-device profile available, MIT-licensed, runs locally.","title":"company-brain","type":"product","verified_at":"2026-05-26"},{"confidence":0.9,"id":"source-aha-deep-dive-2026-05-26","namespace":"docs","source_kind":"prior-internal-doc","summary":"Deep-dive analysis of Aha! (aha.io) with locked-in v1.x roadmap priorities for company-brain. Strategic-model + research-agent + scope-reduced rationale traceability.","title":"Aha! Deep Dive and Roadmap Implications \u2014 v0.2.0 \u2014 2026-05-26","type":"source","verified_at":"2026-05-26"},{"confidence":0.85,"id":"source-competitive-brief-2026-05-26","namespace":"docs","source_kind":"prior-internal-doc","summary":"Synthesis of competitive landscape research across 5 categories. No single competitor combines typed-node graph + doc generation + medical-device profile + open-source + local-first.","title":"company-brain Competitive Brief \u2014 v0.1.0 \u2014 2026-05-26","type":"source","verified_at":"2026-05-26"},{"confidence":0.8,"id":"source-mrd-2026-05-26","namespace":"docs","source_kind":"prior-internal-doc","summary":"Marketing Requirements Document for company-brain, v0.1.0. Defines target market, positioning, personas, market requirements, and non-goals.","title":"company-brain MRD \u2014 v0.1.0 \u2014 2026-05-26","type":"source","verified_at":"2026-05-26"},{"confidence":1.0,"id":"source-prd-2026-05-21","namespace":"docs","source_kind":"prior-internal-doc","summary":"The Product Requirements Document for company-brain, version 0.3.0, dated 2026-05-21. Canonical design specification.","title":"company-brain PRD \u2014 v0.3.0 \u2014 2026-05-21","type":"source","verified_at":"2026-05-26"},{"confidence":1.0,"id":"source-vision-nemock-2026-05","namespace":"vision","source_kind":"founder-vision","summary":"The May 2026 founder vision behind company-brain: an AI-native knowledge graph for companies, MIT-licensed, local-first, with a medical-device profile that sits above design controls.","title":"Founder Vision \u2014 nemock \u2014 May 2026","type":"source","verified_at":"2026-05-26"}]}</script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script>
+  (function () {
+    const data = JSON.parse(document.getElementById('graph-data').textContent);
+
+    // Stable type → color mapping. d3.schemeTableau10 hits 10; for more
+    // types we cycle through a wider palette.
+    const palette = [
+      "#1f2a44", "#4f6cb6", "#f59e0b",
+      "#a855f7", "#ec4899", "#f97316", "#facc15", "#22c55e",
+      "#06b6d4", "#6366f1", "#ef4444", "#84cc16",
+      "#f43f5e", "#0ea5e9", "#eab308", "#14b8a6"
+    ];
+    const types = Array.from(new Set(data.nodes.map(n => n.type))).sort();
+    const colorByType = {};
+    types.forEach((t, i) => { colorByType[t] = palette[i % palette.length]; });
+
+    // Build legend.
+    const legend = document.getElementById('legend');
+    types.forEach(t => {
+      const row = document.createElement('div');
+      row.className = 'legend-row';
+      const swatch = document.createElement('span');
+      swatch.className = 'legend-swatch';
+      swatch.style.background = colorByType[t];
+      const label = document.createElement('span');
+      const count = data.nodes.filter(n => n.type === t).length;
+      label.textContent = t + ' (' + count + ')';
+      row.appendChild(swatch); row.appendChild(label);
+      legend.appendChild(row);
+    });
+
+    const svg = d3.select('#graph');
+    const width = svg.node().clientWidth;
+    const height = svg.node().clientHeight;
+    svg.attr('viewBox', [0, 0, width, height]);
+
+    const zoomLayer = svg.append('g');
+    svg.call(d3.zoom().scaleExtent([0.2, 4]).on('zoom', e => {
+      zoomLayer.attr('transform', e.transform);
+    }));
+
+    const linkSel = zoomLayer.append('g')
+      .attr('stroke', '#9ca3af')
+      .selectAll('line')
+      .data(data.links)
+      .join('line')
+      .attr('class', 'link')
+      .attr('stroke-width', d => 0.6 + (d.weight || 0.5) * 1.4);
+
+    const nodeSel = zoomLayer.append('g')
+      .selectAll('circle')
+      .data(data.nodes)
+      .join('circle')
+      .attr('class', 'node')
+      .attr('r', 6)
+      .attr('fill', d => colorByType[d.type] || '#9ca3af')
+      .on('mouseover', (event, d) => {
+        const t = document.getElementById('tooltip');
+        t.innerHTML = '<strong>' + escapeHtml(d.title) + '</strong><br/>' +
+          '<em>' + escapeHtml(d.type) + '</em><br/>' +
+          escapeHtml(d.summary || '');
+        t.style.left = (event.pageX + 12) + 'px';
+        t.style.top = (event.pageY + 12) + 'px';
+        t.style.opacity = 1;
+      })
+      .on('mousemove', (event) => {
+        const t = document.getElementById('tooltip');
+        t.style.left = (event.pageX + 12) + 'px';
+        t.style.top = (event.pageY + 12) + 'px';
+      })
+      .on('mouseout', () => {
+        document.getElementById('tooltip').style.opacity = 0;
+      })
+      .on('click', (event, d) => showDetail(d))
+      .call(drag());
+
+    const labelSel = zoomLayer.append('g')
+      .selectAll('text')
+      .data(data.nodes)
+      .join('text')
+      .attr('class', 'label')
+      .attr('dx', 8).attr('dy', '0.3em')
+      .text(d => d.id);
+
+    const sim = d3.forceSimulation(data.nodes)
+      .force('link', d3.forceLink(data.links).id(d => d.id).distance(60).strength(0.4))
+      .force('charge', d3.forceManyBody().strength(-180))
+      .force('center', d3.forceCenter(width / 2, height / 2))
+      .force('collide', d3.forceCollide(14))
+      .on('tick', () => {
+        linkSel
+          .attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+          .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+        nodeSel.attr('cx', d => d.x).attr('cy', d => d.y);
+        labelSel.attr('x', d => d.x).attr('y', d => d.y);
+      });
+
+    function drag() {
+      function dragstarted(event) {
+        if (!event.active) sim.alphaTarget(0.3).restart();
+        event.subject.fx = event.subject.x;
+        event.subject.fy = event.subject.y;
+      }
+      function dragged(event) {
+        event.subject.fx = event.x;
+        event.subject.fy = event.y;
+      }
+      function dragended(event) {
+        if (!event.active) sim.alphaTarget(0);
+        event.subject.fx = null;
+        event.subject.fy = null;
+      }
+      return d3.drag().on('start', dragstarted).on('drag', dragged).on('end', dragended);
+    }
+
+    function showDetail(node) {
+      const neighborIds = new Set([node.id]);
+      data.links.forEach(l => {
+        const s = typeof l.source === 'object' ? l.source.id : l.source;
+        const t = typeof l.target === 'object' ? l.target.id : l.target;
+        if (s === node.id) neighborIds.add(t);
+        if (t === node.id) neighborIds.add(s);
+      });
+      nodeSel.classed('dimmed', d => !neighborIds.has(d.id));
+      linkSel.classed('dimmed', d => {
+        const s = typeof d.source === 'object' ? d.source.id : d.source;
+        const t = typeof d.target === 'object' ? d.target.id : d.target;
+        return !(neighborIds.has(s) && neighborIds.has(t));
+      });
+
+      const det = document.getElementById('detail');
+      det.innerHTML = [
+        '<div class="field"><strong>id:</strong> <code>' + escapeHtml(node.id) + '</code></div>',
+        '<div class="field"><strong>type:</strong> ' + escapeHtml(node.type) + '</div>',
+        '<div class="field"><strong>title:</strong> ' + escapeHtml(node.title) + '</div>',
+        '<div class="field"><strong>summary:</strong> ' + escapeHtml(node.summary || '') + '</div>',
+        node.namespace ? '<div class="field"><strong>namespace:</strong> ' + escapeHtml(node.namespace) + '</div>' : '',
+        node.confidence != null ? '<div class="field"><strong>confidence:</strong> ' + node.confidence + '</div>' : '',
+        node.verified_at ? '<div class="field"><strong>verified_at:</strong> ' + escapeHtml(node.verified_at) + '</div>' : '',
+        node.source_kind ? '<div class="field"><strong>source_kind:</strong> ' + escapeHtml(node.source_kind) + '</div>' : '',
+      ].join('');
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  })();
+  </script>
+  <footer style="position: fixed; bottom: 4px; right: 8px; color: #9ca3af; font-size: 0.75rem;">
+    company-brain v0.7.0 · viewer generated 2026-05-26
+  </footer>
+</body>
+</html>
