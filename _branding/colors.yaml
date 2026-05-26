@@ -1,0 +1,14 @@
+# Brand colors and typography for company-brain doc-generate.
+# Edit to match your company's brand. Consumed by jinja2 templates in
+# src/company_brain/templates/ (overridable from _branding/templates/).
+
+primary: "#1f2a44"
+secondary: "#4f6cb6"
+accent: "#f59e0b"
+text: "#374151"
+background: "#ffffff"
+muted: "#9ca3af"
+
+# Typography
+font_family_headings: "Helvetica Neue, Arial, sans-serif"
+font_family_body: "Georgia, serif"
