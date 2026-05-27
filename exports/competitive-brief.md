@@ -27,4 +27,4 @@ _[Adopters: 3–5 trends and where competitors haven't yet played.]_
 
 ---
 
-_company-brain v0.7.0 · competitive-brief scaffold generated 2026-05-26 from vault at `/Volumes/Casima/claudeCode/company-brain-vault`._
+_company-brain v0.8.0 · competitive-brief scaffold generated 2026-05-27 from vault at `/Volumes/Casima/claudeCode/company-brain-vault`._

@@ -5,6 +5,7 @@ type: competitor
 namespace: competitive
 summary: "Garry Tan's (YC President) opinionated agent brain with typed knowledge graph. MIT, 19.1k stars. Personal-PKM-shaped, not company-strategy-shaped. Closest direct competitor by distribution muscle."
 auto_inject: false
+primary: true
 confidence: 0.9
 verified_at: 2026-05-26
 verified_by: nemock

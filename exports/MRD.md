@@ -141,4 +141,4 @@ A bibliography of every source node in this vault, labeled by `source_kind`. Cit
 
 ---
 
-_company-brain v0.7.0 · MRD generated 2026-05-26 from vault at `/Volumes/Casima/claudeCode/company-brain-vault`._
+_company-brain v0.8.0 · MRD generated 2026-05-27 from vault at `/Volumes/Casima/claudeCode/company-brain-vault`._

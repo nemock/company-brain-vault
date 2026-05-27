@@ -6,6 +6,7 @@ namespace: scope-strategy
 summary: "company-brain runs entirely on the user's machine. The vault is markdown in the user's own git repository. No cloud product, no proprietary sync, no vendor lock."
 auto_inject: true
 applicable_when: "cloud, SaaS, hosted, sync, multi-tenant, data sovereignty, HIPAA, PHI, vendor lock, export, portability, on-prem"
+primary: true
 confidence: 0.97
 verified_at: 2026-05-26
 verified_by: nemock

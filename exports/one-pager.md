@@ -4,7 +4,7 @@
 
 ## Who it's for
 
-**Fractional Executive / Consultant** — Tertiary persona. Fractional CTO, CMO, CPO, or product consultant maintaining a clean knowledge vault per client engagement. [persona-fractional-exec]
+**Founder** — Primary persona. Founder/CEO of a 1–15-person early-stage company. Technically literate, currently the source of ground truth for everything — and feeling the scalability cost of that. [persona-founder]
 
 ## What it does
 
@@ -23,4 +23,4 @@ _No customer-interview source yet. Run `atomize` on a transcript or `intake meet
 
 ---
 
-_company-brain v0.7.0 · one-pager generated 2026-05-26 from vault at `/Volumes/Casima/claudeCode/company-brain-vault`._
+_company-brain v0.8.0 · one-pager generated 2026-05-27 from vault at `/Volumes/Casima/claudeCode/company-brain-vault`._

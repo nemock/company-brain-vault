@@ -5,6 +5,7 @@ type: persona
 namespace: market
 summary: "Primary persona. Founder/CEO of a 1–15-person early-stage company. Technically literate, currently the source of ground truth for everything — and feeling the scalability cost of that."
 auto_inject: false
+primary: true
 confidence: 0.75
 verified_at: 2026-05-26
 verified_by: nemock

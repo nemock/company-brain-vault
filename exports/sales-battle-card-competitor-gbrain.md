@@ -40,4 +40,4 @@ Our non-goal pillars rule out the following claims — don't make them in sales 
 
 ---
 
-_company-brain v0.7.0 · sales-battle-card scaffold generated 2026-05-26 from vault at `/Volumes/Casima/claudeCode/company-brain-vault`._
+_company-brain v0.8.0 · sales-battle-card scaffold generated 2026-05-27 from vault at `/Volumes/Casima/claudeCode/company-brain-vault`._

@@ -6,6 +6,7 @@ namespace: scope-strategy
 summary: "Open-source AI-native knowledge graph for companies. Typed markdown nodes in a git repo, generates 21 planning documents, medical-device profile available, MIT-licensed, runs locally."
 auto_inject: true
 applicable_when: "company-brain, our product, the product, what we ship, what we sell, the wiki, the tool"
+primary: true
 confidence: 0.95
 verified_at: 2026-05-26
 verified_by: nemock
